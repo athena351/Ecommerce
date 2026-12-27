@@ -1,0 +1,659 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* #region header */
+
+header{
+    width: 100%;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px;
+    position: relative;
+}
+
+header .logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+header .logo .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    z-index: 200;
+}
+
+header .logo .burger .line {
+    width: 20px;
+    height: 2px;
+    background-color: black;
+    transition: all 0.3s ease;
+}
+
+header .logo .burger.active .line:first-child {
+    transform: translateY(6px) rotate(45deg);
+}
+
+header .logo .burger.active .line:nth-child(2) {
+    opacity: 0;
+}
+
+header .logo .burger.active .line:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+header .logo h2{
+    font-size: 31px;
+    font-weight: 600;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    letter-spacing: 4%;
+}
+
+
+header .profile{
+    display: flex;
+    gap: 20px;
+}
+
+header .profile .cart{
+    width: 20px;
+    height: 20px;
+    background-image: url("./images/cart.svg");
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    cursor: pointer;
+}
+
+header .profile .cart .cartCount {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    background-color: #FF7D1A;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+}
+
+header .profile .cart .cartCount.hidden {
+    display: none;
+}
+
+header .profile .user{
+    width: 24px;
+    height: 24px;
+    background-image: url("./images/avatar.jpg");
+    background-position: center;
+    background-size: cover;
+    border-radius: 50%;
+}
+
+header .nav{
+    width: 100%;
+    height: 100dvh;
+    background-color: #12111162;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+header .nav nav{
+    background-color: white;
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 100px 17px;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+header .nav nav ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #1D2025;
+    font-size: 17px;
+    letter-spacing: 3%;
+    font-weight: 700;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+header .nav.open{
+    opacity: 1;
+    visibility: visible;
+}
+
+header .nav.open nav {
+    transform: translateX(0);
+}
+
+header .profile .cartWrapper {
+    position: relative;
+}
+
+header .cartBox {
+    width: 300px;
+    height: 250px;
+    background-color: white;
+    position: absolute;
+    top: calc(100% + 20px);
+    right: 0;
+    z-index: 50;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0.3s ease;
+    border: 1px solid rgb(203, 200, 200);
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+header .cartBox.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+header .cartBox h3{
+    padding: 20px;
+    border-bottom: 1px solid rgb(220, 218, 218);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    color: #1D2025;
+}
+
+header .cartBox .cartProducts {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+header .cartBox .cartProducts .cartItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header .cartBox .cartProducts .cartItem > img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+header .cartBox .cartProducts .cartInfo {
+    width: 100%;
+    font-size: 14px;
+    color: rgb(63, 63, 63);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+header .cartBox .cartProducts .deleteItem {
+    border: none;
+    background: none;
+    color: rgb(161, 160, 160);
+    cursor: pointer;
+}
+
+header .cartBox .cartProducts .checkoutBtn {
+    width: 100%;
+    padding: 17px;
+    background-color: #ff7d1a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header .cartBox .cartProducts .emptyCart {
+    margin: auto;
+    font-size: 15px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: #5f6061;
+    font-weight: 700;
+}
+
+/* #endregion header */
+
+
+/* #region main  */
+
+main{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main .imgParent{
+    width: 100%;
+    position: relative;
+}
+
+main .imgParent .images > img{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+main .imgParent .images .swipe {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+main .imgParent .images .swipe .left,
+main .imgParent .images .swipe .right {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgb(255, 255, 255);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+main .imgParent .images .swipe img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+main .imgParent .otherImages{
+    display: none;
+}
+
+main .product{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+}
+
+main .product > h3{
+    font-size: 12px;
+    color: #FF7D1A;
+    font-weight: 700;
+    letter-spacing: 14%;
+    text-transform: uppercase;
+}
+
+main .product > h2{
+    font-size: 28px;
+    color: #1D2025;
+    font-weight: 700;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+main .product > p{
+    font-size: 14px;
+    color: #68707D;
+    letter-spacing: 4%;
+    font-weight: 500;
+    line-height: 25px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+main .product .price{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+main .product .price h2{
+    color: #1D2025;
+    font-size: 30px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: 700;
+}
+
+main .product .price p{
+    background-color: #FFEDE0;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: #FF7D1A;
+    font-weight: 700;
+}
+
+main .product .price h4{
+    margin-left: auto;
+    font-size: 16px;
+    color: #1D2025;
+    text-decoration: line-through;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: 700;
+}
+
+main .product .addToCart{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+main .product .addToCart .quantity{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F7F8FD;
+    border-radius: 10px;
+    padding: 10px 24px;
+    height: 55px;
+}
+
+main .product .addToCart .quantity p{
+    color: #FF7E1B;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+main .product .addToCart button{
+    background-color: #FF7D1A;
+    border: none;
+    padding: 17px 77px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    color: white;
+}
+
+main .product .addToCart button img{
+    filter: brightness(0) invert(1);
+}
+
+
+/* #endregion main  */
+
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox .lightboxContent {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lightbox .lightboxContent .closeLightbox {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: #FF7D1A;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.lightbox .lightboxContent .lightboxImage {
+    position: relative;
+}
+
+ .lightbox .lightboxContent .lightboxImage img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+.lightbox .lightboxContent .lightboxImage button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    color: #1D2025;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+.lightbox .lightboxContent .lightboxImage button:hover {
+    color: #FF7D1A;
+}
+
+.lightbox .lightboxContent .lightboxImage .lightboxLeft {
+    left: -22px;
+}
+
+.lightbox .lightboxContent .lightboxImage .lightboxRight {
+    right: -22px;
+}
+
+.lightbox .lightboxContent .closeLightbox {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: #FF7D1A;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.lightbox .lightboxContent .closeLightbox:hover {
+    color: white;
+}
+
+.lightbox .lightboxContent .lightboxThumbnails {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.lightbox .lightboxContent .lightboxThumbnails img {
+    width: 90px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.lightbox .lightboxContent .lightboxThumbnails img.active {
+    border-color: #FF7D1A;
+}
+
+
+@media screen and (min-width: 768px) {
+    header{
+        padding: 40px 100px;
+        border-bottom: 1px solid rgb(226, 223, 223);
+    }
+
+    header .logo .burger{
+        display: none;
+    }
+
+    header .nav {
+        position: static;
+        width: auto;
+        height: auto;
+        background: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: none;
+        margin-left: 50px;
+    }
+
+    header .nav nav {
+        width: auto;
+        height: auto;
+        padding: 0;
+        background: none;
+        transform: none;
+        transition: none;
+    }
+
+    header .nav nav ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 30px;
+        font-size: 15px;
+        font-weight: 400;
+        color: #68707D;
+    }
+
+    header .nav nav ul li {
+        cursor: pointer;
+    }
+
+    header .nav nav ul li.activeCollection{
+        color: #FF7D1A;
+    }
+
+    header .nav nav ul li:hover {
+        color: #1D2025;
+    }
+
+    header .cartBox{
+        width: 400px;
+    }
+
+    main{
+        flex-direction: row;
+        padding: 100px;
+        justify-content: center;
+        align-items: center;
+        height: 70dvh;
+        gap: 30px;
+    }
+
+    main .imgParent .images > img {
+        height: 445px;
+        border-radius: 15px;
+    }
+
+    main .imgParent .images .swipe{
+        display: none;
+    }
+
+    main .imgParent{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        width: auto;
+    }
+
+
+    main .imgParent .otherImages{
+        display: flex;
+        gap: 18px;
+    }
+
+    main .imgParent .otherImages img {
+    width: 88px;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+    main .imgParent .otherImages img.active {
+        border: 3px solid #FF7D1A;
+        filter: brightness(110%);
+    }
+
+    main .product{
+        gap: 30px;
+    }
+
+    main .product > h3{
+        font-size: 14px;
+    }
+
+    main .product > h2{
+        font-size: 44px;
+    }
+
+    main .product > p{
+        font-size: 16px;
+    }
+
+    main .product .addToCart{
+        flex-direction: row;
+        width: 100%;
+    }
+
+    main .product .addToCart .quantity{
+        width: 30%;
+        padding: 10px;
+    }
+
+    main .product .addToCart button{
+        width: 70%;
+        padding: 5px;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    main{
+        gap: 100px;
+    }
+}
+
+
+
