@@ -62,6 +62,7 @@ const addToCartBtn = document.getElementById("btn");
 const decreaseQuantity = document.getElementById("decrease");
 const increaseQuantity = document.getElementById("increase");
 
+
 burger.addEventListener("click", () => {
   burger.classList.toggle("active");
   nav.classList.toggle("open");
@@ -72,14 +73,19 @@ cart.addEventListener("click", () => {
   cartBox.classList.toggle("open");
 });
 
-const cartItems = [];
-let quantity = 0;
-let isAddedToCart = false;
+const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+let quantity = Number(localStorage.getItem("quantity")) || 0;
+let isAddedToCart = cartItems.length > 0;
+
+quantityNumber.textContent = quantity;
 
 decreaseQuantity.addEventListener("click", () => {
   if (quantity > 0) {
     quantity--;
     quantityNumber.textContent = quantity;
+
+    localStorage.setItem("quantity", quantity);
 
     UpdateCartQuantity();
   }
@@ -88,6 +94,8 @@ decreaseQuantity.addEventListener("click", () => {
 increaseQuantity.addEventListener("click", () => {
   quantity++;
   quantityNumber.textContent = quantity;
+
+  localStorage.setItem("quantity", quantity);
 
   UpdateCartQuantity();
 });
@@ -123,6 +131,8 @@ addToCartBtn.addEventListener("click", () => {
 });
 
 function RenderCart() {
+  SaveCart();
+
   const totalQuantity = cartItems.reduce((total, p) => total + p.quantity, 0);
 
   cartCount.textContent = totalQuantity;
@@ -153,7 +163,20 @@ function RenderCart() {
   DeteleProductFromCart();
 }
 
+if (isAddedToCart) {
+  addToCartBtn.disabled = true;
+  addToCartBtn.querySelector("h3").textContent = "Added to cart";
+  addToCartBtn.style.backgroundColor = "#ff7d1a20";
+  addToCartBtn.style.border = "3px solid #FF7D1A";
+  addToCartBtn.style.color = "#FF7D1A";
+  addToCartBtn.style.fontStyle = "italic";
+}
+
 RenderCart();
+
+function SaveCart() {
+  localStorage.setItem("cartItems", JSON.stringify(cartItems));
+}
 
 function DeteleProductFromCart() {
   const deleteItem = document.querySelectorAll(".deleteItem");
@@ -164,6 +187,8 @@ function DeteleProductFromCart() {
 
       quantity = 0;
       quantityNumber.textContent = quantity;
+
+      localStorage.setItem("quantity", quantity);
 
       isAddedToCart = false;
 
@@ -185,6 +210,8 @@ function UpdateCartQuantity() {
   if (existingProduct) {
     if (quantity === 0) {
       cartItems.splice(cartItems.indexOf(existingProduct), 1);
+
+      localStorage.setItem("quantity", quantity);
 
       isAddedToCart = false;
       addToCartBtn.disabled = false;

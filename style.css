@@ -390,6 +390,7 @@ main .product .addToCart .quantity p{
     color: #FF7E1B;
     font-size: 18px;
     font-weight: 700;
+    cursor: pointer;
 }
 
 main .product .addToCart button{
