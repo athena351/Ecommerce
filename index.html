@@ -1,53 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css" />
     <script defer src="./script.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-</head>
-<body>
-   
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
     <!-- #region header  -->
 
     <header>
-        <div class="logo">
-            <div id="burger" class="burger">
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
-            </div>
-            <h2>sneakers</h2>
+      <div class="logo">
+        <div id="burger" class="burger">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
         </div>
+        <h2>sneakers</h2>
+      </div>
 
-        <div id="nav" class="nav">
-            <nav>
-                <ul>
-                    <li>Collections</li>
-                    <li>Men</li>
-                    <li class="activeCollection">Women</li>
-                    <li>About</li>
-                    <li>Contact</li>
-                </ul>
-            </nav>
-        </div>
+      <div id="nav" class="nav">
+        <nav>
+          <ul>
+            <li>Collections</li>
+            <li>Men</li>
+            <li class="activeCollection">Women</li>
+            <li>About</li>
+            <li>Contact</li>
+          </ul>
+        </nav>
+      </div>
 
-        <div class="profile">
-    <div class="cartWrapper">
-        <div id="cart" class="cart">
+      <div class="profile">
+        <div class="cartWrapper">
+          <div id="cart" class="cart">
             <span id="cartCount" class="cartCount">0</span>
-        </div>
+          </div>
 
-        <div id="cartBox" class="cartBox">
+          <div id="cartBox" class="cartBox">
             <h3>Cart</h3>
             <div id="cartProducts" class="cartProducts"></div>
+          </div>
         </div>
-    </div>
 
-    <div class="user"></div>
-</div>
+        <div class="user"></div>
+      </div>
     </header>
 
     <!-- #endregion header -->
@@ -55,48 +60,54 @@
     <!-- #region main -->
 
     <main>
-        <section class="imgParent">
-            <div class="images">
-            <img id="mainImage" src="./images/product1.jpg" alt="productImage">
-            <div class="swipe">
-                <div id="left" class="left">
-                    <img src="./images/left.svg" alt="leftBtn">
-                </div>
-                <div id="right" class="right">
-                    <img src="./images/right.svg" alt="rightBtn">
-                </div>
+      <section class="imgParent">
+        <div class="images">
+          <img id="mainImage" src="./images/product1.jpg" alt="productImage" />
+          <div class="swipe">
+            <div id="left" class="left">
+              <img src="./images/left.svg" alt="leftBtn" />
             </div>
+            <div id="right" class="right">
+              <img src="./images/right.svg" alt="rightBtn" />
+            </div>
+          </div>
         </div>
         <div class="otherImages">
-            <img src="./images/product1.jpg" alt="img1">
-            <img src="./images/product2.jpg" alt="img2">
-            <img src="./images/product3.jpg" alt="img3">
-            <img src="./images/product4.jpg" alt="img4">
+          <img src="./images/product1.jpg" alt="img1" />
+          <img src="./images/product2.jpg" alt="img2" />
+          <img src="./images/product3.jpg" alt="img3" />
+          <img src="./images/product4.jpg" alt="img4" />
         </div>
-        </section>
+      </section>
 
-        <section class="product" id="product"></section>
+      <section class="product" id="product"></section>
     </main>
 
     <!-- #endregion main -->
 
     <div id="lightbox" class="lightbox">
-    <div class="lightboxContent">
-        <button id="closeLightbox" class="closeLightbox"><i class="fa-solid fa-x"></i></button>
+      <div class="lightboxContent">
+        <button id="closeLightbox" class="closeLightbox">
+          <i class="fa-solid fa-x"></i>
+        </button>
 
         <div class="lightboxImage">
-            <button id="lightboxLeft" class="lightboxLeft"><i class="fa-solid fa-angle-left"></i></button>
-            <img id="lightboxMainImage" src="" alt="Product image">
-            <button id="lightboxRight" class="lightboxRight"><i class="fa-solid fa-angle-right"></i></button>
+          <button id="lightboxLeft" class="lightboxLeft">
+            <i class="fa-solid fa-angle-left"></i>
+          </button>
+          <img id="lightboxMainImage" src="" alt="Product image" />
+          <button id="lightboxRight" class="lightboxRight">
+            <i class="fa-solid fa-angle-right"></i>
+          </button>
         </div>
 
         <div class="lightboxThumbnails">
-            <img src="./images/product1.jpg" alt="img1">
-            <img src="./images/product2.jpg" alt="img2">
-            <img src="./images/product3.jpg" alt="img3">
-            <img src="./images/product4.jpg" alt="img4">
+          <img src="./images/product1.jpg" alt="img1" />
+          <img src="./images/product2.jpg" alt="img2" />
+          <img src="./images/product3.jpg" alt="img3" />
+          <img src="./images/product4.jpg" alt="img4" />
         </div>
+      </div>
     </div>
-</div>
-</body>
+  </body>
 </html>
